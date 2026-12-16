@@ -1,0 +1,1702 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "description": "Configuration for orbit.nvim modules.",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "modules": {
+      "additionalProperties": false,
+      "properties": {
+        "colors": {
+          "additionalProperties": false,
+          "description": "Color previews for hex codes and LSP document colors.",
+          "properties": {
+            "enabled": {
+              "default": true,
+              "description": "Show color previews.",
+              "type": "boolean"
+            },
+            "hex": {
+              "default": true,
+              "description": "Preview #RGB, #RRGGBB and #RRGGBBAA codes in normal buffers.",
+              "type": "boolean"
+            },
+            "lsp": {
+              "default": true,
+              "description": "Show LSP document colors.",
+              "type": "boolean"
+            },
+            "swatch": {
+              "default": "󱓻 ",
+              "description": "Text drawn before each color.",
+              "minLength": 1,
+              "type": "string",
+              "x-orbit-restart": true
+            }
+          },
+          "type": "object"
+        },
+        "commands": {
+          "additionalProperties": false,
+          "description": "Settings command integration.",
+          "properties": {
+            "enabled": {
+              "default": true,
+              "description": "Register the settings command.",
+              "type": "boolean"
+            },
+            "name": {
+              "default": "OrbitSettings",
+              "description": "Command name.",
+              "minLength": 1,
+              "type": "string"
+            },
+            "path": {
+              "default": "",
+              "description": "Optional settings path override.",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "completion": {
+          "additionalProperties": false,
+          "description": "Blink, LuaSnip, autopairs and Lua developer completion.",
+          "properties": {
+            "cmdline": {
+              "default": true,
+              "description": "Complete command line input.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "documentation_auto_show": {
+              "default": true,
+              "description": "Automatically display completion documentation.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "documentation_delay": {
+              "default": 200,
+              "description": "Documentation delay in milliseconds.",
+              "maximum": 5000,
+              "minimum": 0,
+              "type": "integer",
+              "x-orbit-restart": true
+            },
+            "enabled": {
+              "default": true,
+              "description": "Enable completion plugins.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "ghost_text": {
+              "default": false,
+              "description": "Display in-buffer completion ghost text.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "preset": {
+              "default": "enter",
+              "description": "Blink keymap preset.",
+              "enum": [
+                "enter",
+                "default",
+                "super-tab"
+              ],
+              "type": "string",
+              "x-orbit-restart": true
+            },
+            "snippet_history": {
+              "default": true,
+              "description": "Keep LuaSnip jump history.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            }
+          },
+          "type": "object"
+        },
+        "corekeys": {
+          "additionalProperties": false,
+          "description": "Core file and window navigation mappings.",
+          "properties": {
+            "enabled": {
+              "default": true,
+              "description": "Register the core mappings.",
+              "type": "boolean"
+            },
+            "save": {
+              "default": "<C-s>",
+              "description": "Save the current buffer.",
+              "minLength": 1,
+              "type": "string"
+            },
+            "window_down": {
+              "default": "<C-j>",
+              "description": "Focus the lower window.",
+              "minLength": 1,
+              "type": "string"
+            },
+            "window_left": {
+              "default": "<C-h>",
+              "description": "Focus the left window.",
+              "minLength": 1,
+              "type": "string"
+            },
+            "window_right": {
+              "default": "<C-l>",
+              "description": "Focus the right window.",
+              "minLength": 1,
+              "type": "string"
+            },
+            "window_up": {
+              "default": "<C-k>",
+              "description": "Focus the upper window.",
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "dap": {
+          "additionalProperties": false,
+          "description": "Debug adapters and DAP UI integrations.",
+          "properties": {
+            "coreclr": {
+              "default": true,
+              "description": "Enable dotnet-cli debug adapter.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "enabled": {
+              "default": true,
+              "description": "Enable debug plugins.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "python": {
+              "default": true,
+              "description": "Enable Python debugpy adapter.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "python_host": {
+              "default": "127.0.0.1",
+              "description": "Python attach host.",
+              "minLength": 1,
+              "type": "string",
+              "x-orbit-restart": true
+            },
+            "python_port": {
+              "default": "8001",
+              "description": "Python attach port.",
+              "minLength": 1,
+              "type": "string",
+              "x-orbit-restart": true
+            },
+            "ui": {
+              "default": true,
+              "description": "Enable DAP UI.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            }
+          },
+          "type": "object"
+        },
+        "dev": {
+          "additionalProperties": false,
+          "description": "Development tools for Orbit's own test runner.",
+          "properties": {
+            "enabled": {
+              "default": true,
+              "description": "Install telemetry.lua, which `scripts/test.lua` uses to report suites.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            }
+          },
+          "type": "object"
+        },
+        "diagnostics_plugins": {
+          "additionalProperties": false,
+          "description": "Trouble and todo-comments integrations.",
+          "properties": {
+            "enabled": {
+              "default": true,
+              "description": "Contribute diagnostic plugin specifications.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "preview_border": {
+              "default": "rounded",
+              "description": "Diagnostic preview border.",
+              "enum": [
+                "rounded",
+                "single",
+                "double",
+                "solid",
+                "shadow",
+                "none"
+              ],
+              "type": "string",
+              "x-orbit-restart": true
+            },
+            "preview_height_percent": {
+              "default": 30,
+              "description": "Diagnostic preview height percentage.",
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer",
+              "x-orbit-restart": true
+            },
+            "preview_width_percent": {
+              "default": 30,
+              "description": "Diagnostic preview width percentage.",
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer",
+              "x-orbit-restart": true
+            },
+            "todo": {
+              "default": true,
+              "description": "Enable todo-comments integration.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "todo_icon": {
+              "default": " ",
+              "description": "WORKAROUND marker icon.",
+              "minLength": 1,
+              "type": "string",
+              "x-orbit-restart": true
+            },
+            "trouble": {
+              "default": true,
+              "description": "Enable Trouble diagnostics views.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            }
+          },
+          "type": "object"
+        },
+        "dotnet": {
+          "additionalProperties": false,
+          "description": "dotnet-cli and Comet .NET project commands.",
+          "properties": {
+            "enabled": {
+              "default": true,
+              "description": "Include the dotnet-cli plugin spec.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "manager_key": {
+              "default": "<leader>cn",
+              "description": "Open the .NET manager.",
+              "minLength": 1,
+              "type": "string",
+              "x-orbit-restart": true
+            }
+          },
+          "type": "object"
+        },
+        "editor": {
+          "additionalProperties": false,
+          "description": "Core editor options applied on startup.",
+          "properties": {
+            "autoread": {
+              "default": true,
+              "description": "Detect changes made to files outside Neovim.",
+              "type": "boolean"
+            },
+            "clipboard": {
+              "default": "unnamedplus",
+              "description": "Use the system clipboard as unnamed register.",
+              "type": "string"
+            },
+            "cursorline": {
+              "default": true,
+              "description": "Enable highlighting selected by cursorlineopt.",
+              "type": "boolean"
+            },
+            "cursorlineopt": {
+              "default": "number",
+              "description": "Highlight the cursor line number.",
+              "enum": [
+                "line",
+                "screenline",
+                "number",
+                "both"
+              ],
+              "type": "string"
+            },
+            "enabled": {
+              "default": true,
+              "description": "Apply configured editor options.",
+              "type": "boolean"
+            },
+            "expandtab": {
+              "default": true,
+              "description": "Insert spaces instead of tab characters.",
+              "type": "boolean"
+            },
+            "fileformats": {
+              "default": "unix,dos",
+              "description": "Accept Unix and DOS file endings.",
+              "type": "string"
+            },
+            "laststatus": {
+              "default": 3,
+              "description": "Use one global status line.",
+              "maximum": 3,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "mouse": {
+              "default": "a",
+              "description": "Enable mouse input across modes.",
+              "enum": [
+                "",
+                "a",
+                "n",
+                "v"
+              ],
+              "type": "string"
+            },
+            "number": {
+              "default": true,
+              "description": "Show absolute line numbers.",
+              "type": "boolean"
+            },
+            "numberwidth": {
+              "default": 2,
+              "description": "Set minimum line number width.",
+              "maximum": 20,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "relativenumber": {
+              "default": true,
+              "description": "Show relative line numbers.",
+              "type": "boolean"
+            },
+            "ruler": {
+              "default": false,
+              "description": "Hide the redundant cursor ruler.",
+              "type": "boolean"
+            },
+            "shiftwidth": {
+              "default": 2,
+              "description": "Number of spaces used for indentation.",
+              "maximum": 16,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "showmode": {
+              "default": false,
+              "description": "Hide the extra mode indicator.",
+              "type": "boolean"
+            },
+            "signcolumn": {
+              "default": "yes",
+              "description": "Keep the sign column visible.",
+              "enum": [
+                "yes",
+                "no",
+                "auto"
+              ],
+              "type": "string"
+            },
+            "smartindent": {
+              "default": true,
+              "description": "Enable automatic indentation.",
+              "type": "boolean"
+            },
+            "splitkeep": {
+              "default": "screen",
+              "description": "Preserve screen text while splitting.",
+              "enum": [
+                "screen",
+                "cursor",
+                "topline"
+              ],
+              "type": "string"
+            },
+            "tabstop": {
+              "default": 2,
+              "description": "Display width of a tab character.",
+              "maximum": 16,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "undofile": {
+              "default": true,
+              "description": "Persist undo history between sessions.",
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "editor_plugins": {
+          "additionalProperties": false,
+          "description": "Optional editor visual integrations.",
+          "properties": {
+            "enabled": {
+              "default": true,
+              "description": "Contribute editor plugin specifications.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "indent_char": {
+              "default": "│",
+              "description": "Indentation marker.",
+              "minLength": 1,
+              "type": "string",
+              "x-orbit-restart": true
+            },
+            "indent_guides": {
+              "default": true,
+              "description": "Enable indent-blankline.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "matchup": {
+              "default": true,
+              "description": "Enable vim-matchup.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "matchup_stopline": {
+              "default": 500,
+              "description": "Matchup syntax scan limit.",
+              "minimum": 0,
+              "type": "integer",
+              "x-orbit-restart": true
+            },
+            "scope_char": {
+              "default": "│",
+              "description": "Scope marker.",
+              "minLength": 1,
+              "type": "string",
+              "x-orbit-restart": true
+            }
+          },
+          "type": "object"
+        },
+        "events": {
+          "additionalProperties": false,
+          "description": "Standalone core Neovim events.",
+          "properties": {
+            "diagnostics_redraw": {
+              "default": true,
+              "description": "Redraw the statusline when diagnostics change.",
+              "type": "boolean"
+            },
+            "directory_argument": {
+              "default": true,
+              "description": "Change directory for a directory startup argument.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "enabled": {
+              "default": true,
+              "description": "Enable core event behavior.",
+              "type": "boolean"
+            },
+            "filepost": {
+              "default": true,
+              "description": "Emit a one-shot FilePost event when a normal file is ready.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "startup_buffer": {
+              "default": true,
+              "description": "Keep a temporary unnamed buffer behind startup interfaces.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            }
+          },
+          "type": "object"
+        },
+        "filetypes": {
+          "additionalProperties": false,
+          "description": "Filename and extension detection rules.",
+          "properties": {
+            "compose": {
+              "default": "yaml.docker-compose",
+              "description": "Filetype for Compose YAML filenames.",
+              "minLength": 1,
+              "type": "string"
+            },
+            "enabled": {
+              "default": true,
+              "description": "Register custom filetype detections.",
+              "type": "boolean"
+            },
+            "jsx": {
+              "default": "jsx",
+              "description": "Filetype for JSX extensions.",
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "formatter": {
+          "additionalProperties": false,
+          "description": "Conform formatting integration.",
+          "properties": {
+            "enabled": {
+              "default": true,
+              "description": "Enable Conform formatting.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "format_on_save": {
+              "default": false,
+              "description": "Format automatically when writing.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "key": {
+              "default": "<leader>cf",
+              "description": "Manual format mapping.",
+              "minLength": 1,
+              "type": "string",
+              "x-orbit-restart": true
+            },
+            "lsp_format": {
+              "default": "fallback",
+              "description": "LSP formatting fallback strategy.",
+              "enum": [
+                "fallback",
+                "never",
+                "first",
+                "last"
+              ],
+              "type": "string",
+              "x-orbit-restart": true
+            },
+            "timeout_ms": {
+              "default": 5000,
+              "description": "Formatter timeout in milliseconds.",
+              "maximum": 60000,
+              "minimum": 100,
+              "type": "integer",
+              "x-orbit-restart": true
+            }
+          },
+          "type": "object"
+        },
+        "git": {
+          "additionalProperties": false,
+          "description": "Lazy gitsigns integration.",
+          "properties": {
+            "enabled": {
+              "default": true,
+              "description": "Include gitsigns in the plugin specs.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "marks": {
+              "additionalProperties": false,
+              "default": {},
+              "description": "Unstaged change markers.",
+              "properties": {
+                "add": {
+                  "default": "▎",
+                  "description": "Added line marker.",
+                  "type": "string"
+                },
+                "change": {
+                  "default": "▎",
+                  "description": "Changed line marker.",
+                  "type": "string"
+                },
+                "changedelete": {
+                  "default": "▎",
+                  "description": "Changed-and-deleted marker.",
+                  "type": "string"
+                },
+                "delete": {
+                  "default": "",
+                  "description": "Deleted line marker.",
+                  "type": "string"
+                },
+                "topdelete": {
+                  "default": "",
+                  "description": "Top-deleted line marker.",
+                  "type": "string"
+                },
+                "untracked": {
+                  "default": "▎",
+                  "description": "Untracked line marker.",
+                  "type": "string"
+                }
+              },
+              "type": "object",
+              "x-orbit-restart": true
+            },
+            "staged": {
+              "additionalProperties": false,
+              "default": {},
+              "description": "Staged change markers.",
+              "properties": {
+                "add": {
+                  "default": " ",
+                  "description": "Staged addition marker.",
+                  "type": "string"
+                },
+                "change": {
+                  "default": " ",
+                  "description": "Staged modification marker.",
+                  "type": "string"
+                },
+                "changedelete": {
+                  "default": "▎",
+                  "description": "Staged changed-and-deleted marker.",
+                  "type": "string"
+                },
+                "delete": {
+                  "default": " ",
+                  "description": "Staged deletion marker.",
+                  "type": "string"
+                },
+                "topdelete": {
+                  "default": "",
+                  "description": "Staged top-deletion marker.",
+                  "type": "string"
+                }
+              },
+              "type": "object",
+              "x-orbit-restart": true
+            }
+          },
+          "type": "object"
+        },
+        "icons": {
+          "additionalProperties": false,
+          "description": "Optional mini.icons integration.",
+          "properties": {
+            "enabled": {
+              "default": true,
+              "description": "Include mini.icons in the Lazy specification.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "mock_devicons": {
+              "default": true,
+              "description": "Provide an nvim-web-devicons compatibility adapter.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            }
+          },
+          "type": "object"
+        },
+        "keyguide": {
+          "additionalProperties": false,
+          "description": "Discoverable leader-key groups through which-key.",
+          "properties": {
+            "border": {
+              "default": "rounded",
+              "description": "Popup window border.",
+              "enum": [
+                "none",
+                "single",
+                "double",
+                "rounded",
+                "solid",
+                "shadow"
+              ],
+              "type": "string",
+              "x-orbit-restart": true
+            },
+            "enabled": {
+              "default": true,
+              "description": "Contribute the which-key Lazy specification.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "preset": {
+              "default": "helix",
+              "description": "Which-key popup layout.",
+              "enum": [
+                "classic",
+                "modern",
+                "helix"
+              ],
+              "type": "string",
+              "x-orbit-restart": true
+            }
+          },
+          "type": "object"
+        },
+        "keymaps": {
+          "additionalProperties": false,
+          "description": "Minimal key mappings owned by orbit.nvim.",
+          "properties": {
+            "enabled": {
+              "default": true,
+              "description": "Register the module mappings.",
+              "type": "boolean"
+            },
+            "leader": {
+              "default": " ",
+              "description": "Leader key set before module mappings.",
+              "minLength": 1,
+              "type": "string"
+            },
+            "save": {
+              "default": "<leader>w",
+              "description": "Normal-mode mapping that writes the current buffer.",
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "layout": {
+          "additionalProperties": false,
+          "description": "Edgy side layouts for Trouble views.",
+          "properties": {
+            "enabled": {
+              "default": true,
+              "description": "Include the Edgy layout spec.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "select_key": {
+              "default": "<leader>uE",
+              "description": "Select a side-layout window.",
+              "minLength": 1,
+              "type": "string",
+              "x-orbit-restart": true
+            },
+            "size_percent": {
+              "default": 30,
+              "description": "Side width or height as a percent of the editor.",
+              "maximum": 90,
+              "minimum": 5,
+              "type": "integer",
+              "x-orbit-restart": true
+            },
+            "toggle_key": {
+              "default": "<leader>ue",
+              "description": "Toggle all side layouts.",
+              "minLength": 1,
+              "type": "string",
+              "x-orbit-restart": true
+            }
+          },
+          "type": "object"
+        },
+        "linter": {
+          "additionalProperties": false,
+          "description": "nvim-lint configuration and event scheduling.",
+          "properties": {
+            "debounce_ms": {
+              "default": 200,
+              "description": "Delay before lint execution.",
+              "maximum": 5000,
+              "minimum": 0,
+              "type": "integer",
+              "x-orbit-restart": true
+            },
+            "enabled": {
+              "default": true,
+              "description": "Enable lint integration.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "lint_on_change": {
+              "default": true,
+              "description": "Trigger lint on TextChanged.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "skip_sql_on_change": {
+              "default": true,
+              "description": "Avoid SQLFluff while typing.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            }
+          },
+          "type": "object"
+        },
+        "lsp": {
+          "additionalProperties": false,
+          "description": "Native LSP server activation and diagnostics.",
+          "properties": {
+            "diagnostics": {
+              "additionalProperties": false,
+              "default": {},
+              "description": "Shared diagnostics presentation.",
+              "properties": {
+                "float_border": {
+                  "default": "rounded",
+                  "description": "Floating diagnostic border.",
+                  "enum": [
+                    "rounded",
+                    "single",
+                    "double",
+                    "solid",
+                    "shadow",
+                    "none"
+                  ],
+                  "type": "string"
+                },
+                "severity_sort": {
+                  "default": true,
+                  "description": "Sort diagnostics by severity.",
+                  "type": "boolean"
+                },
+                "underline": {
+                  "default": true,
+                  "description": "Underline diagnostics.",
+                  "type": "boolean"
+                },
+                "update_in_insert": {
+                  "default": false,
+                  "description": "Refresh diagnostics while editing.",
+                  "type": "boolean"
+                },
+                "virtual_text": {
+                  "default": true,
+                  "description": "Show severity-filtered inline diagnostics.",
+                  "type": "boolean"
+                }
+              },
+              "type": "object",
+              "x-orbit-restart": true
+            },
+            "enabled": {
+              "default": true,
+              "description": "Enable the LSP owner.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "semantic_tokens": {
+              "default": false,
+              "description": "Keep server semantic tokens instead of Tree-sitter.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "servers": {
+              "additionalProperties": false,
+              "default": {},
+              "description": "Standard server activation flags.",
+              "properties": {
+                "bashls": {
+                  "default": true,
+                  "description": "Enable Bash language server.",
+                  "type": "boolean"
+                },
+                "clangd": {
+                  "default": true,
+                  "description": "Enable C and C++ language server.",
+                  "type": "boolean"
+                },
+                "cssls": {
+                  "default": true,
+                  "description": "Enable CSS language server.",
+                  "type": "boolean"
+                },
+                "docker_compose_language_service": {
+                  "default": true,
+                  "description": "Enable Compose YAML language server.",
+                  "type": "boolean"
+                },
+                "dockerls": {
+                  "default": true,
+                  "description": "Enable Dockerfile language server.",
+                  "type": "boolean"
+                },
+                "gopls": {
+                  "default": true,
+                  "description": "Enable Go language server.",
+                  "type": "boolean"
+                },
+                "html": {
+                  "default": true,
+                  "description": "Enable HTML language server.",
+                  "type": "boolean"
+                },
+                "jsonls": {
+                  "default": true,
+                  "description": "Enable JSON language server.",
+                  "type": "boolean"
+                },
+                "lemminx": {
+                  "default": true,
+                  "description": "Enable XML language server.",
+                  "type": "boolean"
+                },
+                "lua_ls": {
+                  "default": true,
+                  "description": "Enable Lua language server.",
+                  "type": "boolean"
+                },
+                "marksman": {
+                  "default": true,
+                  "description": "Enable Markdown language server.",
+                  "type": "boolean"
+                },
+                "nil_ls": {
+                  "default": true,
+                  "description": "Enable Nix language server.",
+                  "type": "boolean"
+                },
+                "powershell_es": {
+                  "default": true,
+                  "description": "Enable PowerShell language server.",
+                  "type": "boolean"
+                },
+                "prismals": {
+                  "default": true,
+                  "description": "Enable Prisma language server.",
+                  "type": "boolean"
+                },
+                "pyright": {
+                  "default": true,
+                  "description": "Enable Pyright Python language server.",
+                  "type": "boolean"
+                },
+                "ruff": {
+                  "default": true,
+                  "description": "Enable Ruff Python language server.",
+                  "type": "boolean"
+                },
+                "tombi": {
+                  "default": true,
+                  "description": "Enable TOML language server.",
+                  "type": "boolean"
+                },
+                "yamlls": {
+                  "default": true,
+                  "description": "Enable YAML language server.",
+                  "type": "boolean"
+                }
+              },
+              "type": "object",
+              "x-orbit-restart": true
+            }
+          },
+          "type": "object"
+        },
+        "lsp_providers": {
+          "additionalProperties": false,
+          "description": "Specialist Roslyn and TypeScript LSP providers.",
+          "properties": {
+            "enabled": {
+              "default": true,
+              "description": "Contribute specialist LSP providers.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "roslyn": {
+              "default": true,
+              "description": "Enable the .NET Roslyn provider.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "roslyn_filewatching": {
+              "default": "roslyn",
+              "description": "Roslyn file-watching policy.",
+              "minLength": 1,
+              "type": "string",
+              "x-orbit-restart": true
+            },
+            "ts_inlay_hints": {
+              "default": true,
+              "description": "Enable safe TypeScript inlay hints.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "tsserver_path": {
+              "default": "",
+              "description": "Optional explicit tsserver.js path.",
+              "type": "string",
+              "x-orbit-restart": true
+            },
+            "typescript_tools": {
+              "default": true,
+              "description": "Enable TypeScript tools provider.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            }
+          },
+          "type": "object"
+        },
+        "markdown": {
+          "additionalProperties": false,
+          "description": "Markdown preview integration.",
+          "properties": {
+            "build_timeout": {
+              "default": 120000,
+              "description": "Preview installer timeout in milliseconds.",
+              "maximum": 300000,
+              "minimum": 1000,
+              "type": "integer",
+              "x-orbit-restart": true
+            },
+            "enabled": {
+              "default": true,
+              "description": "Enable Markdown integration.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "note_highlights": {
+              "default": true,
+              "description": "After vault activation, replace the Markdown highlight query to keep code fences visible.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "notes": {
+              "default": true,
+              "description": "Enable Obsidian vault integration.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "preview": {
+              "default": true,
+              "description": "Include Markdown preview plugin.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "preview_key": {
+              "default": "<leader>mp",
+              "description": "Preview toggle mapping.",
+              "minLength": 1,
+              "type": "string",
+              "x-orbit-restart": true
+            },
+            "vault": {
+              "default": "",
+              "description": "Optional Obsidian vault directory.",
+              "type": "string",
+              "x-orbit-restart": true
+            }
+          },
+          "type": "object"
+        },
+        "mason": {
+          "additionalProperties": false,
+          "description": "Lazy Mason package manager and the Hangar tool manager.",
+          "properties": {
+            "enabled": {
+              "default": true,
+              "description": "Enable Mason commands.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "hangar": {
+              "additionalProperties": false,
+              "default": {},
+              "description": "Hangar tool manager, independent of Mason enablement.",
+              "properties": {
+                "border": {
+                  "default": "rounded",
+                  "description": "Hangar window border.",
+                  "enum": [
+                    "rounded",
+                    "single",
+                    "double",
+                    "solid",
+                    "shadow",
+                    "none"
+                  ],
+                  "type": "string",
+                  "x-orbit-restart": true
+                },
+                "command": {
+                  "default": "Hangar",
+                  "description": "Command for the Hangar UI.",
+                  "minLength": 1,
+                  "type": "string",
+                  "x-orbit-restart": true
+                },
+                "enabled": {
+                  "default": true,
+                  "description": "Include Hangar during Lazy startup.",
+                  "type": "boolean",
+                  "x-orbit-restart": true
+                },
+                "key": {
+                  "default": "<leader>cm",
+                  "description": "Mapping for the Hangar UI.",
+                  "minLength": 1,
+                  "type": "string",
+                  "x-orbit-restart": true
+                },
+                "state_file": {
+                  "default": "",
+                  "description": "Optional state JSON path override.",
+                  "type": "string",
+                  "x-orbit-restart": true
+                }
+              },
+              "type": "object",
+              "x-orbit-restart": true
+            },
+            "installed_icon": {
+              "default": " ",
+              "description": "Installed package icon.",
+              "type": "string",
+              "x-orbit-restart": true
+            },
+            "max_concurrent_installers": {
+              "default": 10,
+              "description": "Concurrent package installation limit.",
+              "maximum": 64,
+              "minimum": 1,
+              "type": "integer",
+              "x-orbit-restart": true
+            },
+            "path_mode": {
+              "default": "prepend",
+              "description": "Where Mason's bin directory goes on PATH at startup.",
+              "enum": [
+                "skip",
+                "prepend",
+                "append"
+              ],
+              "type": "string",
+              "x-orbit-restart": true
+            },
+            "pending_icon": {
+              "default": " ",
+              "description": "Pending package icon.",
+              "type": "string",
+              "x-orbit-restart": true
+            },
+            "registry": {
+              "default": "github:mason-org/mason-registry",
+              "description": "Primary Mason registry.",
+              "minLength": 1,
+              "type": "string",
+              "x-orbit-restart": true
+            },
+            "uninstalled_icon": {
+              "default": " ",
+              "description": "Uninstalled package icon.",
+              "type": "string",
+              "x-orbit-restart": true
+            }
+          },
+          "type": "object"
+        },
+        "menu": {
+          "additionalProperties": false,
+          "description": "Mouse context menus for files and the tree explorer.",
+          "properties": {
+            "enabled": {
+              "default": true,
+              "description": "Contribute mouse context-menu mappings and Lazy specifications.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            }
+          },
+          "type": "object"
+        },
+        "messages": {
+          "additionalProperties": false,
+          "description": "Optional Noice commandline and LSP message integration.",
+          "properties": {
+            "cmdline": {
+              "default": true,
+              "description": "Show the commandline popup.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "doc_max_height": {
+              "default": 20,
+              "description": "Maximum documentation popup rows.",
+              "maximum": 100,
+              "minimum": 3,
+              "type": "integer",
+              "x-orbit-restart": true
+            },
+            "doc_max_width": {
+              "default": 80,
+              "description": "Maximum documentation popup columns.",
+              "maximum": 200,
+              "minimum": 10,
+              "type": "integer",
+              "x-orbit-restart": true
+            },
+            "enabled": {
+              "default": true,
+              "description": "Include Noice and its message routes.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "hover": {
+              "default": true,
+              "description": "Present LSP hover documentation.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "lsp_message": {
+              "default": false,
+              "description": "Let Noice display LSP showMessage notifications.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "messages": {
+              "default": true,
+              "description": "Display Neovim messages through Noice.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "popupmenu": {
+              "default": true,
+              "description": "Use the NUI commandline completion popup.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "progress": {
+              "default": true,
+              "description": "Display LSP progress updates.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "signature": {
+              "default": true,
+              "description": "Present LSP signature help.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            }
+          },
+          "type": "object"
+        },
+        "navigation": {
+          "additionalProperties": false,
+          "description": "Oil and nvim-tree file explorers.",
+          "properties": {
+            "delete_to_trash": {
+              "default": true,
+              "description": "Move Oil deletions to trash.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "enabled": {
+              "default": true,
+              "description": "Enable explorer integrations.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "harpoon": {
+              "default": true,
+              "description": "Enable Harpoon buffer navigation.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "harpoon_short_path_length": {
+              "default": 8,
+              "description": "Harpoon display path segment limit.",
+              "maximum": 128,
+              "minimum": 1,
+              "type": "integer",
+              "x-orbit-restart": true
+            },
+            "oil": {
+              "default": true,
+              "description": "Enable Oil floating explorer.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "sync_root": {
+              "default": true,
+              "description": "Synchronize tree root with cwd.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "tree": {
+              "default": true,
+              "description": "Enable nvim-tree.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "tree_width": {
+              "default": 40,
+              "description": "Tree window width.",
+              "maximum": 200,
+              "minimum": 10,
+              "type": "integer",
+              "x-orbit-restart": true
+            }
+          },
+          "type": "object"
+        },
+        "plugins": {
+          "additionalProperties": false,
+          "description": "On-demand Lazy plugin initialization.",
+          "properties": {
+            "bootstrap": {
+              "default": false,
+              "description": "Clone Lazy on first demand when missing.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "enabled": {
+              "default": false,
+              "description": "Enable plugin initialization for this session.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "import": {
+              "default": "orbit.plugins",
+              "description": "Lazy plugin spec import module.",
+              "minLength": 1,
+              "type": "string",
+              "x-orbit-restart": true
+            },
+            "lockfile": {
+              "default": "",
+              "description": "Optional locked revision file.",
+              "type": "string",
+              "x-orbit-restart": true
+            },
+            "path": {
+              "default": "",
+              "description": "Optional existing lazy.nvim installation directory.",
+              "type": "string",
+              "x-orbit-restart": true
+            },
+            "source": {
+              "default": "https://github.com/folke/lazy.nvim.git",
+              "description": "Git source for Lazy bootstrap.",
+              "minLength": 1,
+              "type": "string",
+              "x-orbit-restart": true
+            }
+          },
+          "type": "object"
+        },
+        "python_tools": {
+          "additionalProperties": false,
+          "description": "Python project maintenance commands.",
+          "properties": {
+            "enabled": {
+              "default": true,
+              "description": "Enable Python project maintenance commands.",
+              "type": "boolean"
+            },
+            "recreate_stub": {
+              "default": true,
+              "description": "Register the guarded Pyright stub regeneration command.",
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "snacks": {
+          "additionalProperties": false,
+          "description": "Snacks UI and picker integration.",
+          "properties": {
+            "bigfile": {
+              "default": true,
+              "description": "Enable large-file handling.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "dashboard": {
+              "default": true,
+              "description": "Enable dashboard.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "enabled": {
+              "default": true,
+              "description": "Include Snacks in Lazy specs.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "input": {
+              "default": true,
+              "description": "Enable input prompts.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "notifier": {
+              "default": true,
+              "description": "Enable notifier.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "notify_timeout": {
+              "default": 3000,
+              "description": "Notification timeout in milliseconds.",
+              "minimum": 0,
+              "type": "integer",
+              "x-orbit-restart": true
+            },
+            "picker": {
+              "default": true,
+              "description": "Enable picker.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "quickfile": {
+              "default": true,
+              "description": "Enable quickfile.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "scope": {
+              "default": true,
+              "description": "Enable scope detection.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "scroll": {
+              "default": true,
+              "description": "Enable smooth scroll.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "statuscolumn": {
+              "default": true,
+              "description": "Enable status column.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "words": {
+              "default": true,
+              "description": "Enable word references.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            }
+          },
+          "type": "object"
+        },
+        "statusline": {
+          "additionalProperties": false,
+          "description": "Orbit global status line.",
+          "properties": {
+            "enabled": {
+              "default": true,
+              "description": "Draw the Orbit status line.",
+              "type": "boolean"
+            },
+            "gap": {
+              "default": 1,
+              "description": "Blank cells between status line sections.",
+              "maximum": 8,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "system": {
+          "additionalProperties": false,
+          "description": "Platform-specific recovery commands.",
+          "properties": {
+            "clear_shada": {
+              "default": true,
+              "description": "Offer a Windows ShaDa temporary-file cleanup command.",
+              "type": "boolean"
+            },
+            "enabled": {
+              "default": true,
+              "description": "Enable platform recovery commands.",
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "tabline": {
+          "additionalProperties": false,
+          "description": "Orbit buffer and tab line.",
+          "properties": {
+            "enabled": {
+              "default": true,
+              "description": "Draw the Orbit tab line.",
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "terminal": {
+          "additionalProperties": false,
+          "description": "Native terminal windows, shells and persistent sessions.",
+          "properties": {
+            "enabled": {
+              "default": true,
+              "description": "Allow terminal actions from keymaps and Lua.",
+              "type": "boolean"
+            },
+            "float_height": {
+              "default": 80,
+              "description": "Floating terminal height as an editor percentage.",
+              "maximum": 100,
+              "minimum": 5,
+              "type": "integer"
+            },
+            "float_width": {
+              "default": 80,
+              "description": "Floating terminal width as an editor percentage.",
+              "maximum": 100,
+              "minimum": 5,
+              "type": "integer"
+            },
+            "horizontal_size": {
+              "default": 30,
+              "description": "Horizontal terminal height as an editor percentage.",
+              "maximum": 90,
+              "minimum": 5,
+              "type": "integer"
+            },
+            "startinsert": {
+              "default": true,
+              "description": "Enter terminal input mode after opening a session.",
+              "type": "boolean"
+            },
+            "vertical_size": {
+              "default": 20,
+              "description": "Vertical terminal width as an editor percentage.",
+              "maximum": 90,
+              "minimum": 5,
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "theme": {
+          "additionalProperties": false,
+          "description": "Colorscheme, highlight overrides and saved theme selection.",
+          "properties": {
+            "colorscheme": {
+              "default": "tokyonight-night",
+              "description": "Colorscheme applied at startup and on change.",
+              "minLength": 1,
+              "type": "string"
+            },
+            "enabled": {
+              "default": true,
+              "description": "Include the colorscheme plugin and highlight owner.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "highlights": {
+              "default": true,
+              "description": "Apply Orbit highlight overrides after each colorscheme.",
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "treesitter_plugins": {
+          "additionalProperties": false,
+          "description": "Tree-sitter parser and companion plugins.",
+          "properties": {
+            "autotag": {
+              "default": true,
+              "description": "Enable HTML/XML auto tags.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "autotag_close": {
+              "default": true,
+              "description": "Insert closing tags.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "autotag_close_slash": {
+              "default": false,
+              "description": "Close tags after slash.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "autotag_rename": {
+              "default": true,
+              "description": "Rename matching tags.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "context": {
+              "default": true,
+              "description": "Enable Tree-sitter context view.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "context_lines": {
+              "default": 3,
+              "description": "Context line limit.",
+              "maximum": 50,
+              "minimum": 0,
+              "type": "integer",
+              "x-orbit-restart": true
+            },
+            "core": {
+              "default": true,
+              "description": "Install the main parser manager.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "enabled": {
+              "default": true,
+              "description": "Include Tree-sitter plugin specs.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "install_all": {
+              "default": true,
+              "description": "Add TSInstallAll for every registry parser.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "install_dir": {
+              "default": "",
+              "description": "Optional parser installation directory.",
+              "type": "string",
+              "x-orbit-restart": true
+            },
+            "sql_dialect": {
+              "default": "tsql",
+              "description": "Default SQL dialect for fallback syntax.",
+              "minLength": 1,
+              "type": "string",
+              "x-orbit-restart": true
+            },
+            "sql_injections": {
+              "additionalProperties": false,
+              "default": {},
+              "description": "SQL injection controls.",
+              "properties": {
+                "auto": {
+                  "default": true,
+                  "description": "Parse SQL assigned to sql-prefixed variables.",
+                  "type": "boolean"
+                },
+                "comment": {
+                  "default": true,
+                  "description": "Parse SQL after language=sql comments.",
+                  "type": "boolean"
+                }
+              },
+              "type": "object",
+              "x-orbit-restart": true
+            },
+            "sql_markdown_fenced_fallback": {
+              "default": true,
+              "description": "Highlight SQL inside Markdown code fences.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            },
+            "sql_syntax_fallback": {
+              "default": true,
+              "description": "Apply T-SQL syntax after Tree-sitter starts.",
+              "type": "boolean",
+              "x-orbit-restart": true
+            }
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "title": "orbit.nvim settings",
+  "type": "object"
+}

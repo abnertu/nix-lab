@@ -1,0 +1,149 @@
+-- Run a real Roslyn language server through Orbit's specialist provider.
+-- Requires Git, network and the .NET 10 SDK; missing tools fail the test.
+-- The server is the NuGet tool roslyn-language-server, installed per test.
+-- LuaLS cannot type these test doubles, fake plugin shapes or values that earlier assertions check.
+---@diagnostic disable: missing-parameter, need-check-nil, param-type-mismatch
+local root = vim.fn.fnamemodify(debug.getinfo(1, "S").source:sub(2), ":p:h:h")
+vim.opt.rtp:prepend(root)
+local windows = vim.fn.has("win32") == 1
+local lock = dofile(root .. "/tests/support/live_lock.lua")
+local pins = {
+  { "roslyn.nvim", "seblyng/roslyn.nvim" },
+  { "hangar.nvim", "Orbit-Lua/hangar.nvim" },
+}
+local server_version = "5.12.0-1.26475.2"
+local workspace = vim.fn.tempname() .. " live roslyn with spaces"
+
+local function run(argv, cwd)
+  local result = vim.system(argv, { text = true, timeout = 600000, cwd = cwd }):wait()
+  assert(
+    result.code == 0,
+    vim.inspect(argv)
+      .. " failed: "
+      .. tostring(result.stderr or "")
+      .. tostring(result.stdout or "")
+  )
+  return result.stdout or ""
+end
+
+local function wait(predicate, message)
+  assert(vim.wait(300000, predicate, 100), message)
+end
+
+local ok, err = xpcall(function()
+  for _, tool in ipairs({ "git", "dotnet" }) do
+    assert(vim.fn.executable(tool) == 1, tool .. " is required on PATH")
+  end
+
+  for index, pin in ipairs(pins) do
+    local directory = vim.fs.joinpath(workspace, "plugin" .. index)
+    lock.checkout(pin[1], pin[2], directory)
+    vim.opt.rtp:prepend(directory)
+  end
+
+  -- Resolve 8.3 short names before Roslyn compares solution paths.
+  local base = vim.fs.normalize(vim.uv.fs_realpath(workspace))
+  local tools = vim.fs.joinpath(base, "tools")
+  run({
+    "dotnet",
+    "tool",
+    "install",
+    "roslyn-language-server",
+    "--version",
+    server_version,
+    "--tool-path",
+    tools,
+  })
+  vim.env.PATH = tools .. (windows and ";" or ":") .. vim.env.PATH
+  -- The RID-specific Windows tool ships a .cmd shim, which Orbit expects.
+  local server =
+    vim.fs.joinpath(tools, windows and "roslyn-language-server.cmd" or "roslyn-language-server")
+  assert(
+    vim.uv.fs_stat(server),
+    "Roslyn tool did not install " .. server .. ": " .. vim.inspect(vim.fn.readdir(tools))
+  )
+
+  -- Two solutions reference the project; Orbit selects the root solution.
+  local repo = vim.fs.joinpath(base, "repo")
+  local project_dir = vim.fs.joinpath(repo, "App")
+  run({ "git", "init", repo })
+  local framework = "net" .. run({ "dotnet", "--version" }):match("^(%d+%.%d+)")
+  run({
+    "dotnet",
+    "new",
+    "console",
+    "--name",
+    "App",
+    "--output",
+    project_dir,
+    "--framework",
+    framework,
+  })
+  run({ "dotnet", "new", "sln", "--name", "App", "--format", "sln", "--output", repo })
+  run({ "dotnet", "sln", "App.sln", "add", "App/App.csproj" }, repo)
+  local nested = vim.fs.joinpath(repo, "nested")
+  run({ "dotnet", "new", "sln", "--name", "Other", "--format", "sln", "--output", nested })
+  run({ "dotnet", "sln", "Other.sln", "add", "../App/App.csproj" }, nested)
+  local source = vim.fs.joinpath(project_dir, "Program.cs")
+  assert(vim.fn.writefile({
+    "int total = 1 + 2;",
+    "string wrong = total;",
+    "System.Console.WriteLine(wrong);",
+  }, source) == 0)
+
+  local state_file = vim.fs.joinpath(base, "state", "hangar.json")
+  require("orbit").setup({ modules = { mason = { hangar = { state_file = state_file } } } })
+  require("orbit.modules.mason").spec()[3].config()
+  local state = require("hangar.state")
+  local provider = require("orbit.modules.lsp_providers").spec()[1]
+  assert(provider[1] == "seblyng/roslyn.nvim", "Orbit did not declare roslyn.nvim")
+  assert(provider.cond == nil, "Hangar gates Roslyn; the provider needs no condition")
+  assert(state.is_enabled("lsp", "roslyn"))
+
+  vim.cmd("filetype on")
+  vim.cmd.runtime("plugin/roslyn.lua")
+  require("roslyn").setup(provider.opts)
+  vim.cmd.edit(vim.fn.fnameescape(source))
+  local buffer = vim.api.nvim_get_current_buf()
+  local client
+  wait(function()
+    client = vim.lsp.get_clients({ bufnr = buffer, name = "roslyn" })[1]
+    return client ~= nil and client.initialized
+  end, "Roslyn did not attach")
+  local solution = require("roslyn.store").get(client.id)
+  assert(
+    solution and vim.fs.normalize(solution) == vim.fs.joinpath(repo, "App.sln"),
+    "Roslyn opened the wrong solution: " .. tostring(solution)
+  )
+  print("PASS Orbit chooses the root solution for real Roslyn")
+
+  local diagnostic
+  wait(function()
+    for _, item in ipairs(vim.diagnostic.get(buffer)) do
+      if item.lnum == 1 and tostring(item.code) == "CS0029" then
+        diagnostic = item
+      end
+    end
+
+    return diagnostic ~= nil
+  end, "Roslyn did not report CS0029: " .. vim.inspect(vim.diagnostic.get(buffer)))
+  print("PASS real Roslyn reports a diagnostic: " .. diagnostic.message)
+
+  client:stop()
+  wait(function()
+    return client:is_stopped()
+  end, "Roslyn did not stop")
+end, debug.traceback)
+
+for _, client in ipairs(vim.lsp.get_clients()) do
+  pcall(function()
+    client:stop(true)
+  end)
+end
+
+vim.wait(5000, function()
+  return #vim.lsp.get_clients() == 0
+end, 50)
+vim.fn.delete(workspace, "rf")
+assert(ok, tostring(err))
+print("Real Roslyn integration tests passed.")

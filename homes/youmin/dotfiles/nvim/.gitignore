@@ -1,8 +1,4 @@
-tt.*
-.tests
-doc/tags
-debug
-.repro
-foo.*
-*.log
-data
+# Local editor and OS artifacts
+.DS_Store
+*.swp
+*.swo

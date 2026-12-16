@@ -1,0 +1,32 @@
+name: Preview generated LuaDoc settings schema
+
+on:
+  pull_request:
+    paths:
+      - 'lua/orbit/modules/**/init.lua'
+      - 'lua/orbit/modules/manifest.json'
+      - 'lua/orbit/tooling/schema.lua'
+      - 'scripts/schema_preview.lua'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    name: LuaDoc schema preview on Ubuntu
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Install Neovim
+        uses: ./.github/actions/install-neovim
+
+      - name: Print deterministic LuaDoc-derived schema
+        run: |
+          nvim --headless -u NONE -l scripts/schema_preview.lua
+          if ($LASTEXITCODE -ne 0) { throw 'LuaDoc schema preview failed' }
