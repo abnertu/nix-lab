@@ -41,6 +41,9 @@
       inputs.hyprland.follows = "hyprland"; # <- make sure this line is present for the plugin to work as intended
     };
 
+    # Dedicated rootless Podman GitLab Runner instances.
+    gitlab-runnerctl.url = "github:abnertu/gitlab-runnerctl/v0.5.0";
+
     # utilities
     nix-colors.url = "github:misterio77/nix-colors";
     vicinae.url = "github:vicinaehq/vicinae"; # App Launcher
