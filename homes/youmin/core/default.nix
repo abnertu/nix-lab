@@ -28,6 +28,8 @@
     pwgen
     lsof
     ragenix
+    gh
+    glab
 
     # misc
     onefetch # Git repository summary generator
