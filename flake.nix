@@ -42,7 +42,7 @@
     };
 
     # Dedicated rootless Podman GitLab Runner instances.
-    gitlab-runnerctl.url = "github:abnertu/gitlab-runnerctl/v0.6.0";
+    gitlab-runnerctl.url = "github:abnertu/gitlab-runnerctl/v0.7.0";
 
     # utilities
     nix-colors.url = "github:misterio77/nix-colors";
