@@ -27,6 +27,12 @@
     ])
   ];
 
+  programs.nix-ld.enable = true;
+
+  programs.nix-ld.libraries = with pkgs; [
+    claude-code
+  ];
+
   boot = {
     loader = {
       systemd-boot.enable = true;
