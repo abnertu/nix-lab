@@ -17,6 +17,7 @@
     instances = {
       frontend.template = "frontend";
       dotnet.template = "dotnet";
+      i3s.template = "fullstack";
     };
   };
 }

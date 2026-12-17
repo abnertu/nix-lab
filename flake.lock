@@ -238,16 +238,16 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1797448345,
-        "narHash": "sha256-zTLjS4IQK9pJSdmU8IcQCjraQb6n9UF65r38rin22HU=",
+        "lastModified": 1797491431,
+        "narHash": "sha256-a4AQ+XO49kKWllmnypYxCp6Tka9thMoSQ5EFi7VvhIM=",
         "owner": "abnertu",
         "repo": "gitlab-runnerctl",
-        "rev": "769a88c7aa86d806c7d7c9b7a6399552f32784ef",
+        "rev": "7204b052c4b8329d873817b3a6ea6666ac3d0986",
         "type": "github"
       },
       "original": {
         "owner": "abnertu",
-        "ref": "v0.5.0",
+        "ref": "v0.6.0",
         "repo": "gitlab-runnerctl",
         "type": "github"
       }
