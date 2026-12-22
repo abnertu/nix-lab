@@ -9,6 +9,7 @@
     ./hardware-configuration.nix
     ./modules/system.nix
     ./modules/nuget-server.nix
+    ./modules/memory-protection.nix
     ./modules/gitlab-runner.nix
 
     (map lib.custom.relativeToRoot [
