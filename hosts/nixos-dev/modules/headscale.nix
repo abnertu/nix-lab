@@ -35,7 +35,9 @@
         ];
       };
       oidc = {
-        only_start_if_oidc_is_available = true;
+        # Temporarily false: the certificate of auth.wke.csie.ncnu.edu.tw expired on 2026-10-14,
+        # so headscale cannot reach the issuer. Set it back to true after the renewal.
+        only_start_if_oidc_is_available = false;
         issuer = "https://auth.wke.csie.ncnu.edu.tw/realms/wke";
         client_id = "vpn";
         scope = [
